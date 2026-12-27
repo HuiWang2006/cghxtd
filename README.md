@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
 GA-BP 神经网络用于城镇污水处理厂出水总氮预测
 ====================================================
 实验主程序：
@@ -26,7 +24,7 @@ FEATURES = ['进水COD', '进水TN', '进水SS', '进水量', '水温',
             '好氧池DO', '缺氧池DO', 'MLSS', '内回流比']
 
 
-# ============================================================ 1 数据构造
+#  1 数据构造
 def build_dataset(n_days=1095, seed=SEED):
     """A2/O 工艺日尺度运行数据。
 
@@ -115,7 +113,7 @@ def build_dataset(n_days=1095, seed=SEED):
     return df
 
 
-# ============================================================ 2 BP 网络
+#  2 BP 网络
 class BPNN:
     """单隐层 BP 网络：tanh 隐层 + 线性输出，Adam 优化，MSE 损失 + L2 正则。"""
 
@@ -179,7 +177,7 @@ class BPNN:
         return hist
 
 
-# ============================================================ 3 GA / PSO
+#  3 GA / PSO
 def ga_optimize(net, X, y, pop_size=30, gens=120, pc=0.85, pm=0.15, elite=2,
                 l2=1e-3, seed=0, record=False):
     """实数编码遗传算法搜索 BP 网络初始权值。
@@ -253,7 +251,7 @@ def pso_optimize(net, X, y, swarm=30, iters=120, l2=1e-3, seed=0, record=False):
     return gbest, hist
 
 
-# ============================================================ 4 指标
+#  4 指标
 def reg_metrics(y, yh):
     e = yh - y
     ss_res = float(np.sum(e ** 2))
