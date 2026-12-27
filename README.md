@@ -7,7 +7,7 @@ GA-BP 神经网络用于城镇污水处理厂出水总氮预测
     4) 岭回归 / BP / GA-BP / PSO-BP 对比，10 组随机种子重复
     5) 训练预算、隐层节点、超标预警分类三组补充实验
 输出：data/effluent_tn.csv, results/results.json
-运行：python3 gabp_effluent.py
+运行：python3 ga_bp_effluent_tn.py
 """
 import json
 import os
@@ -486,7 +486,6 @@ def main():
 
 if __name__ == '__main__':
     main()
-
                 new.append(c2)
         pop = np.array(new)
         fit = np.array([fitness(p) for p in pop])
